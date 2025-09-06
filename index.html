@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cat Fact Fetch API</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #fact {
+      margin-top: 20px;
+      font-size: 18px;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Get a Cat Fact 🐾</h1>
+  <button id="getFactBtn">Fetch Fact</button>
+  <p id="fact"></p>
+
+  <script>
+    const factBtn = document.getElementById("getFactBtn");
+    const factPara = document.getElementById("fact");
+
+    factBtn.addEventListener("click", () => {
+      fetch("https://catfact.ninja/fact")
+        .then(response => response.json())
+        .then(data => {
+          factPara.textContent = data.fact;
+        })
+        .catch(error => {
+          factPara.textContent = "Oops! Could not fetch a cat fact.";
+          console.error(error);
+        });
+    });
+  </script>
+</body>
+</html>
